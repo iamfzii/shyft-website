@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 253, 253, 253; /* Linen White */
+  --foreground: 60, 64, 67; /* Architectural Grey */
+  --card: 253, 253, 253;
+  --card-foreground: 60, 64, 67;
+  --popover: 253, 253, 253;
+  --popover-foreground: 60, 64, 67;
+  --muted: 245, 245, 245;
+  --muted-foreground: 115, 115, 115;
+  --border: 229, 229, 229;
+  --input: 229, 229, 229;
+  --ring: 227, 181, 5; /* Warm Ochre */
+  --radius: 0.5rem;
+  --destructive: 239, 68, 68;
+  --destructive-foreground: 248, 250, 252;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-linen-white text-architectural-grey font-poppins text-base leading-relaxed;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold;
+  }
+  
+  .container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: #3C4043;
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: #E3B505;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-warm-ochre text-architectural-grey font-semibold px-8 py-4 rounded-lg hover:bg-opacity-90 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl;
+  }
+  
+  .btn-secondary {
+    @apply bg-transparent border-2 border-warm-ochre text-warm-ochre font-semibold px-8 py-4 rounded-lg hover:bg-warm-ochre hover:text-architectural-grey transition-all duration-300;
+  }
+  
+  .section-padding {
+    @apply py-16 md:py-24;
+  }
+  
+  .text-gradient {
+    @apply bg-gradient-to-r from-architectural-grey to-warm-ochre bg-clip-text text-transparent;
+  }
+  
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-xl hover:-translate-y-2;
+  }
+}
